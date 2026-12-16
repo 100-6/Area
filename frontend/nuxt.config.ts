@@ -37,6 +37,12 @@ export default defineNuxtConfig({
       mode: 'out-in'
     }
   },
+  // Only the home page stays in search engines: the backend is down, so the
+  // other pages (login, pricing, careers...) describe a service that does not run.
+  routeRules: {
+    '/**': { headers: { 'X-Robots-Tag': 'noindex, follow' } },
+    '/': { headers: { 'X-Robots-Tag': 'index, follow' } }
+  },
   runtimeConfig: {
     backendUrl: process.env.BACKEND_URL || 'http://localhost:8080',
     public: {
